@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta Celeste y Blanca</title>
+<meta name="description" content="Videojuego espacial de terror y supervivencia hecho en Argentina.">
+<link rel="icon" href="img/icono.png">
+<style>
+:root{--celeste:#8ab6d6;--crema:#f0e6c8;--oro:#e3a82f;--fondo:#07090d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--crema);font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.6}
+header{text-align:center;padding:56px 20px 40px;background:radial-gradient(ellipse at 50% 20%,#14233a 0,var(--fondo) 70%)}
+header img{width:min(260px,60vw);height:auto}
+h1{margin:16px 0 4px;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste)}
+.sub{color:var(--oro);margin:0 0 28px}
+.boton{display:inline-block;background:var(--celeste);color:#0b1520;font-weight:700;padding:14px 32px;border-radius:6px;text-decoration:none;font-size:1.1rem}
+.boton:hover{background:var(--crema)}
+.boton.apagado{background:#3a4552;color:#9aa6b3;cursor:default;pointer-events:none}
+.nota{font-size:.9rem;color:#9aa6b3;margin-top:12px}
+main{max-width:980px;margin:0 auto;padding:0 20px 60px}
+h2{color:var(--oro);border-bottom:1px solid #223;padding-bottom:6px;margin-top:48px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.galeria figure{margin:0}
+.galeria img{width:100%;border-radius:6px;border:1px solid #1c2733;display:block}
+figcaption{font-size:.85rem;color:#9aa6b3;margin-top:4px}
+footer{text-align:center;color:#6c7886;font-size:.85rem;padding:30px 20px;border-top:1px solid #151c25}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.png" alt="Logo de la agencia espacial del juego">
+  <h1>Alerta Celeste y Blanca</h1>
+  <p class="sub">Un juego espacial de supervivencia hecho en Argentina</p>
+  <a class="boton apagado" id="descargar" href="#">Descarga disponible pronto</a>
+  <p class="nota" id="version">En desarrollo. Todavía no hay versión para bajar.</p>
+</header>
+<main>
+  <h2>De qué se trata</h2>
+  <p>Una nave perdida en un sistema solar inventado, con nombres bien argentinos: el Sol de Mayo, Aleph, Tlön, Martín Fierro, El Eternauta. Recorré el crucero, volá el caza, cuidá el oxígeno y sobreviví a lo que anda suelto en la oscuridad.</p>
+  <h2>Imágenes</h2>
+  <div class="galeria">
+    <figure><img src="img/menu.png" alt="Menú de inicio" loading="lazy"><figcaption>El menú de inicio, con el crucero y los asteroides.</figcaption></figure>
+    <figure><img src="img/sistema.png" alt="El sistema solar" loading="lazy"><figcaption>El sistema del Sol de Mayo.</figcaption></figure>
+    <figure><img src="img/eternauta.png" alt="Planeta El Eternauta" loading="lazy"><figcaption>El Eternauta, un planeta de lava.</figcaption></figure>
+    <figure><img src="img/aleph.png" alt="Planeta Aleph" loading="lazy"><figcaption>Aleph.</figcaption></figure>
+  </div>
+  <h2>Descargar y actualizar</h2>
+  <p>Cuando haya una versión lista, el botón de arriba te lleva a la descarga. Después, el instalador va a avisarte cuando haya una versión nueva y la actualiza solo.</p>
+</main>
+<footer>Juego en desarrollo · Imágenes de prueba, el resultado final puede cambiar.</footer>
+<script>
+// Cuando exista la descarga, completar esta dirección y la versión:
+const DESCARGA = ""; // ej: "https://github.com/.../releases/latest"
+const VERSION = "";
+if (DESCARGA) {
+  const b = document.getElementById("descargar");
+  b.href = DESCARGA; b.textContent = "Descargar"; b.classList.remove("apagado");
+  document.getElementById("version").textContent = VERSION ? "Versión " + VERSION : "";
+}
+</script>
+</body>
+</html>
